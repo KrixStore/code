@@ -1,4 +1,4 @@
-<!doctype html>
+html_content = """<!doctype html>
 <!-- cre: HeoCon Mê Code -->
 <html lang="vi">
 <head>
@@ -71,15 +71,13 @@
   #bao[hidden] { display: none; }
   .hop { width: 100%; max-width: 310px; text-align: center; background: var(--the); border: 1px solid var(--vien); border-radius: 16px; padding: 24px; animation: bat .25s ease-out; }
   @keyframes bat { from { transform: scale(.92); opacity: 0; } }
-  #so_dt { display: block; margin-top: 10px; font-size: 24px; letter-spacing: 2px; color: var(--xanh); user-select: all; }
-  #sdt[hidden] { display: none; }
   #dong { background: #ffffff14 !important; color: var(--chu) !important; }
   .hop button { margin-top: 16px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: linear-gradient(90deg, var(--tim), var(--xanh)); color: #090b12; font: 700 14px "Be Vietnam Pro", sans-serif; cursor: pointer; }
 </style>
 </head>
 <body>
 <div id="tai"><div class="vong"></div><b>HEOCON MÊ CODE</b><div class="thanh"><div id="muc"></div></div><span id="so">0%</span></div>
-<div id="bao" hidden><div class="hop"><b>Thông báo</b><p id="noiDung"></p><div id="sdt" hidden><strong id="so_dt"></strong><button id="chep">Sao chép</button></div><button id="dong">Đã hiểu</button></div></div>
+<div id="bao" hidden><div class="hop"><b>Thông báo</b><p id="noiDung"></p><button id="dong">Đã hiểu</button></div></div>
 <canvas id="hat"></canvas>
 <div class="chay"><div id="chu"></div></div>
 
@@ -96,7 +94,7 @@
     <h2>BẢO HÀNH</h2>
     <details open><summary>Bảo hành 30 ngày</summary><ul>
       <li>Code lỗi, không chạy đúng mô tả được bảo hành 30 ngày.</li>
-      <li>Liên hệ Zalo 0947888365 để được hỗ trợ.</li>
+      <li>Liên hệ TikTok hoặc Facebook để được hỗ trợ.</li>
     </ul></details>
   </section>
   <footer>cre: HeoCon Mê Code</footer>
@@ -107,9 +105,8 @@
 
 <script>
 // ===== CHỈ CẦN SỬA PHẦN NÀY =====
-const SDT_ZALO = "0947888365";
 const LINK = {
-  discord: "https://discord.com/users/1264525803039756369",
+  tiktok: "", // Dán link kênh TikTok của bạn vào đây
   facebook: "https://www.facebook.com/me.do.dien.tu.669541/",
   muaCode: "https://krixstore.github.io/bancode/"
 };
@@ -125,23 +122,11 @@ function anh(file, chu, cls) {
   img.src = 'pic/' + file;
   return img;
 }
-function thongBao(t, sdt) {
+function thongBao(t) {
   $('noiDung').textContent = t;
-  $('sdt').hidden = !sdt;
-  $('so_dt').textContent = sdt || '';
-  $('chep').textContent = 'Sao chép';
   $('bao').hidden = false;
 }
 $('dong').onclick = () => $('bao').hidden = true;
-$('chep').onclick = async () => {
-  try { await navigator.clipboard.writeText(SDT_ZALO); }
-  catch {
-    const o = tao('textarea'); o.value = SDT_ZALO; document.body.append(o); o.select();
-    const duoc = document.execCommand('copy'); o.remove();
-    if (!duoc) { $('chep').textContent = 'Hãy giữ vào số để chép'; return; }
-  }
-  $('chep').textContent = 'Đã sao chép ✓';
-};
 
 function nut(cha, ten, phu, file, chu, key, loi) {
   const b = tao('button', '', 'nut'), giua = tao('span');
@@ -151,10 +136,8 @@ function nut(cha, ten, phu, file, chu, key, loi) {
   $(cha).append(b);
 }
 const chuaGan = 'Chưa gắn thông tin liên lạc.';
-nut('lienHe', 'Discord', 'Hồ Sơ DisCord', 'discord.png', 'D', 'discord', chuaGan);
+nut('lienHe', 'TikTok', 'Kênh TikTok chính thức', 'tiktok.png', 'TT', 'tiktok', chuaGan);
 nut('lienHe', 'Facebook', 'Nhắn tin trên Facebook', 'facebook.png', 'F', 'facebook', chuaGan);
-nut('lienHe', 'Zalo', 'Hỗ trợ và bảo hành', 'zalo.png', 'Z', 'zalo', chuaGan);
-$('lienHe').lastChild.onclick = () => thongBao('Số Zalo của tui', SDT_ZALO);
 nut('mua', 'Mua code', 'Xem danh sách và đặt mua', 'code.png', '</>', 'muaCode', 'Chưa gắn link mua code.');
 $('avatar').append(anh('avatar.png', 'HC', ''));
 
@@ -207,4 +190,8 @@ function ve() {
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ve();
 </script>
 </body>
-</html>
+</html>"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+print("Done")
