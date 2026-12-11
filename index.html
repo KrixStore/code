@@ -92,8 +92,8 @@ html_content = """<!doctype html>
   <section><h2>CỬA HÀNG</h2><div id="mua"></div></section>
   <section>
     <h2>BẢO HÀNH</h2>
-    <details open><summary>Bảo hành 30 ngày</summary><ul>
-      <li>Code lỗi, không chạy đúng mô tả được bảo hành 30 ngày.</li>
+    <details open><summary>Bảo hành trọn đời ngày</summary><ul>
+      <li>Code lỗi, không chạy đúng mô tả được bảo hành 99999 ngày.</li>
       <li>Liên hệ TikTok hoặc Facebook để được hỗ trợ.</li>
     </ul></details>
   </section>
@@ -135,7 +135,7 @@ function nut(cha, ten, phu, file, chu, key, loi) {
   b.onclick = () => LINK[key] ? location.href = LINK[key] : thongBao(loi);
   $(cha).append(b);
 }
-const chuaGan = 'Chưa gắn thông tin liên lạc.';
+const chuaGan = 'Chủ Tus Chưa tạo acc =)).';
 nut('lienHe', 'TikTok', 'Kênh TikTok chính thức', 'tiktok.png', 'TT', 'tiktok', chuaGan);
 nut('lienHe', 'Facebook', 'Nhắn tin trên Facebook', 'facebook.png', 'F', 'facebook', chuaGan);
 nut('mua', 'Mua code', 'Xem danh sách và đặt mua', 'code.png', '</>', 'muaCode', 'Chưa gắn link mua code.');
